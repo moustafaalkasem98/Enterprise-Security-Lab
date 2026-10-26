@@ -23,6 +23,7 @@ Miljön är konstruerad för att praktiskt demonstrera förmåga inom fyra områ
 | **Nätverkssegmentering** | Fyra zoner (LAN / DMZ / SOC / RED) bakom OPNsense med default-deny och loggning på samtliga regler |
 | **Identitet och behörighet** | AD DS med tiering, AGDLP-baserad RBAC, GPO-härdning och avancerad granskning |
 | **Systemhärdning** | CIS-inspirerad Linux-baseline: nyckelbaserad SSH, fail2ban, UFW, auditd, AIDE |
+| **Infrastructure as code** | Ansible-roller som beskriver önskat tillstånd deklarativt och idempotent |
 | **Detektion och respons** | Wazuh med egna decoders och regler, ATT&CK-mappning och incidentrapportering |
 
 ---
@@ -115,6 +116,19 @@ Varje del av miljön har tagits fram i tre steg:
 Riktlinjer som designen baseras på: CIS Benchmarks, Microsoft Security Baselines,
 MITRE ATT&CK samt leverantörsdokumentation för OPNsense och Wazuh.
 
+### Provisioneringsmodell
+
+| Del | Metod | Motivering |
+|---|---|---|
+| Virtuella maskiner och nät | PowerShell mot VMware | Inget deklarativt verktyg med stöd för Workstation |
+| Windows-servrar och klienter | GPO | Grupprinciper är deklarativa och tillståndsbaserade av sig själva |
+| **Linux-servrar** | **Ansible** | Ger idempotens, förhandsgranskning och återupprepning |
+| Brandvägg | OPNsense-konfiguration exporterad som dokumentation | OPNsense saknar importbart deklarativt format |
+
+Att Linux-delen körs med Ansible (`ansible/`) är det som gör att den delen
+kvalificerar som infrastructure as code: tillståndet beskrivs deklarativt, och
+en omkörning rapporterar `changed=0` när inget behöver ändras.
+
 ---
 
 ## Komma igång
@@ -153,6 +167,10 @@ Enterprise-Security-Lab/
 ├── config/
 │   └── opnsense/                Regelyerk och loggflöde
 │                                (wazuh/, ssh/ och sysmon/ tillkommer i fas 5-7)
+├── ansible/                     Infrastructure as code för Linux (från fas 6)
+│   ├── inventory/               Vilka servrar som finns
+│   ├── playbooks/               Vad som ska appliceras var
+│   └── roles/                   linux-baseline, wazuh-agent
 ├── detections/                  detection-matrix.md, attack-mapping.csv
 ├── evidence/                    rules-of-engagement, attack-log,
 │                                incident-reports/ (fas 9), screenshots/, raw/

@@ -61,6 +61,20 @@ Samtliga principer nedan är styrande för varje tekniskt val i miljön.
 
 ## 3. Plattform
 
+### Provisionering
+
+| Del | Verktyg | Motivering |
+|---|---|---|
+| Virtuella maskiner och nät | PowerShell mot VMware | VMware Workstation saknar stöd för deklarativa verktyg |
+| Windows-servrar och klienter | GPO | Grupprinciper är tillståndsbaserade av sig själva |
+| Linux-servrar | **Ansible** | Idempotent, förhandsgranskningsbar, återupprepningsbar |
+| Brandvägg | Konfiguration exporterad till dokumentation | OPNsense saknar importbart deklarativt format |
+
+Linux-delen är projektets infrastructure as code: tillståndet beskrivs
+deklarativt i `ansible/`, och en omkörning rapporterar `changed=0` när inget
+behöver ändras. Skal-skripten finns kvar som referens men är inte längre
+huvudvägen.
+
 ### Val av hypervisor
 
 **Vald plattform: VMware Workstation Pro.**

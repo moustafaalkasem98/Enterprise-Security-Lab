@@ -109,6 +109,7 @@ scripts/windows/Deploy-Sysmon.ps1
 config/sysmon/
 #
 # --- Fas 6: Linux-härdning ---
+ansible/
 scripts/linux/harden-ssh.sh
 scripts/linux/baseline-hardening.sh
 config/ssh/
@@ -119,3 +120,7 @@ config/wazuh/
 #
 # --- Fas 9: Detektion & incidentrapporter ---
 evidence/incident-reports/
+
+# --- 9. ANSIBLE-HEMMLIGHETER -----------------------------------------------
+# Krypterade filer ska aldrig publiceras okrypterade.
+ansible/inventory/secrets.yml
