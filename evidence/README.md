@@ -5,7 +5,7 @@
 > genomförda övningar, incidentrapporter samt visuell verifiering. Syftet är att
 > varje påstående i projektet ska kunna härledas till ett verifierbart underlag.
 >
-> **Status:** fas 0–2 verifierade · fas 3 pågår · attacksimulering planerad till fas 8
+> **Status:** fas 0–3 verifierade · fas 4 pågår · attacksimulering planerad till fas 8
 
 ---
 
@@ -14,7 +14,7 @@
 | Fil | Syfte | Status |
 |---|---|---|
 | [`rules-of-engagement.md`](rules-of-engagement.md) | Etiskt och juridiskt ramverk för de offensiva momenten | ✅ Fastställd |
-| [`attack-log.md`](attack-log.md) | Tekniker med förväntad och uppmätt detektion | 🔄 Pågår (fas 8) |
+| [`attack-log.md`](attack-log.md) | Tekniker med förväntad och uppmätt detektion | 🔄 Planerad (fas 8) |
 | `screenshots/` | Visuell verifiering per fas | 🔄 Löpande |
 | `raw/` | Exporter från Wazuh (JSON) och nmap-resultat | ⬜ Från fas 8 |
 | `incident-reports/` | Fördjupad incidentanalys | ⬜ Från fas 9 |
@@ -38,8 +38,10 @@ Registret nedan omfattar enbart material som är publicerat.
 | Fas | Fil | Vad den verifierar |
 |---:|---|---|
 | 2 | `02-opnsense-interfaces.png` | Interface-tilldelning och adressering per zon |
-| 2 | `02-opnsense-rules.png` | Regelverk med loggning aktiverad |
+| 2 | `02-opnsense-rules-1.png` | Regelverk med loggning aktiverad |
 | 2 | `02-opnsense-syslog.png` | Fjärrloggning mot `192.168.30.10` |
+| 3 | `03-dns-manager.png` | AD-domän `soclab.local` och DNS-uppslag på `DC-01` |
+| 3 | `03-dhcp-scope.png` | Aktiv DHCP-scope med range |
 
 Registret utökas i takt med att faserna publiceras.
 

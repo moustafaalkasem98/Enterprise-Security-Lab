@@ -187,7 +187,9 @@ Tabellen växer i takt med att faserna blir klara.
 
 | Fas | Moment | Skärmbild |
 |:---:|---|---|
-| 2 | OPNsense-regelverk med loggning | `evidence/screenshots/02-opnsense-rules.png` |
+| 2 | OPNsense-regelverk med loggning | `evidence/screenshots/02-opnsense-rules-1.png` |
+| 3 | `dcdiag` utan fel | `evidence/screenshots/03-dcdiag.png` |
+| 3 | DHCP-scope för LAN | `evidence/screenshots/03-dhcp-scope.png` |
 
 Samtligt material rensas på publika adresser, användarnamn och nycklar före publicering.
 
@@ -211,8 +213,8 @@ De offensiva momenten regleras av
 | 0 | Arkitektur, adressplan, brandväggspolicy | ✅ Klar |
 | 1 | Hypervisor och virtuella nät (VMnet10–13) | ✅ Klar |
 | 2 | OPNsense: interface, segmentering, syslog | ✅ Klar |
-| 3 | Windows Server, AD DS, DNS, DHCP | 🔄 Pågår |
-| 4 | OU-struktur, RBAC/AGDLP, delegering | ⬜ Ej påbörjad |
+| 3 | Windows Server, AD DS, DNS, DHCP | ✅ Klar |
+| 4 | OU-struktur, RBAC/AGDLP, delegering | 🔄 Pågår |
 | 5 | GPO-härdning, audit policy, Sysmon | ⬜ Ej påbörjad |
 | 6 | Linux-härdning (SSH, auditd, fail2ban) | ⬜ Ej påbörjad |
 | 7 | Wazuh SIEM, agenter, egna regler | ⬜ Ej påbörjad |
